@@ -11,7 +11,13 @@ rm -rf build
 mkdir -p build/classes
 
 "$TOOLS/aapt2" compile --dir res -o build/res.zip
-"$TOOLS/aapt2" link -I "$JAR" --manifest AndroidManifest.xml -o build/unsigned.apk build/res.zip
+# Releases set these from the Git tag; otherwise the versions in the manifest are used.
+VERSION=()
+if [ -n "${VERSION_NAME:-}" ]; then
+    VERSION=(--replace-version --version-name "$VERSION_NAME" --version-code "$VERSION_CODE")
+fi
+"$TOOLS/aapt2" link -I "$JAR" --manifest AndroidManifest.xml ${VERSION[@]+"${VERSION[@]}"} \
+    -o build/unsigned.apk build/res.zip
 javac --release 11 -Xlint:-options -cp "$JAR" -d build/classes src/at/mamen/littlefoot/*.java
 "$TOOLS/d8" --release --min-api 21 --lib "$JAR" --output build build/classes/at/mamen/littlefoot/*.class
 (cd build && zip -q unsigned.apk classes.dex)
