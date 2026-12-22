@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="144" height="144" role="img" aria-label="Littlefoot logo: a pixel footprint">
+  <rect x="18" y="18" width="72" height="72" rx="16" fill="#000"/>
+  <path fill="#fff" d="M54 27h6v12h-6zM66 27h6v6h-6zM36 45h30v12H36zM42 57h24v6H42zM42 63h18v18H42z"/>
+  <path fill="#ffc107" d="M36 27h12v12H36z"/>
+</svg>
