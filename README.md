@@ -11,6 +11,14 @@ A minimal Android launcher with a tiny footprint: it uses very little RAM. It sh
   <img src="docs/search.png" width="200" alt="Search results for the letter c">
 </p>
 
+## Install
+
+**[Download the latest version](https://github.com/mamen/littlefoot/releases/latest)** on your phone and open the APK file. Android may ask you to allow installing apps from your browser.
+
+Then press Home and choose Littlefoot, or set it in Android's settings under default apps.
+
+It is built for Android 5.0 and newer, but has only been tested on Android 14.
+
 ## Features
 
 - Open apps with the arrow keys, number keys or touch
@@ -70,19 +78,15 @@ You need a JDK (11 or newer) and the Android SDK with build tools 36.0.0 and pla
 
 This creates `build/littlefoot.apk`. The script looks for the SDK in `~/Library/Android/sdk`; set `ANDROID_HOME` if yours is somewhere else. To use other versions, set `BUILD_TOOLS` and `PLATFORM`.
 
-The first build creates `debug.keystore`, which signs the app. Keep a backup: Android only installs updates signed with the same key.
-
-## Install
-
-Turn on USB debugging on your phone, connect it and run:
+To install your build, turn on USB debugging on your phone, connect it and run:
 
 ```bash
 adb install -r build/littlefoot.apk
 ```
 
-Then press Home and choose Littlefoot, or set it in Android's settings under default apps.
+An APK you build yourself has a different signature from the released one, so uninstall one before installing the other.
 
-It is built for Android 5.0 and newer, but has only been tested on Android 14.
+The first build creates `debug.keystore`, which signs the app. Keep a backup: Android only installs updates signed with the same key.
 
 ## Good to know
 
